@@ -4,7 +4,7 @@
 
 ## 🚀 Live Preview
 - **Developer**: Anuj Tiwari ([@anujtiwari1427](https://github.com/anujtiwari1427))
-- **Live Demo**: [https://portfolio-anuj-tiwari.vercel.app/](https://portfolio-anuj-tiwari.vercel.app/)
+- **Live Demo**: [https://powerfull-port.vercel.app/](https://powerfull-port.vercel.app/)
 
 ---
 
