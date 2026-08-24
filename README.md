@@ -1,5 +1,9 @@
 # port-at
 
+<p align="center">
+  <img src="./src/assets/Portfolio/art.jpg" alt="Anuj Tiwari Portfolio - Netflix 3D ART Showcase" width="600" style="border-radius: 12px;" />
+</p>
+
 > **Netflix-Themed Developer Portfolio** built with React 19, Tailwind CSS v4, Framer Motion, GSAP, and Vite.
 
 ## 🚀 Live Preview
