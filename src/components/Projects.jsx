@@ -4,71 +4,87 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Authentic Project Data based on your engineering portfolio
+// Authentic Project Data from GitHub (github.com/anujtiwari1427)
 const projectsData = [
   {
-    title: "Notice Hub",
-    category: "Full-Stack Architecture",
-    description: "Consolidates university announcements and streamlines real-time student communication with high uptime.",
-    tags: ["React", "Node.js", "Express", "MongoDB"],
+    title: "A3-Agent",
+    category: "Autonomous AI & Agents",
+    description: "Full-stack autonomous AI agent framework featuring intelligent multi-step reasoning, dynamic tool orchestration, and interactive real-time UX.",
+    tags: ["TypeScript", "React", "AI Agents", "Vercel"],
     match: "99%",
-    episode: "S01 E01"
+    episode: "S01 E01",
+    github: "https://github.com/anujtiwari1427/A3-Agent",
+    demo: "https://a3-agent-omega.vercel.app/"
   },
   {
-    title: "Multi-Tenant SaaS Platform",
-    category: "Cloud & Distributed Systems",
-    description: "Containerized enterprise SaaS featuring strict database isolation and granular role-based access control.",
-    tags: ["Docker", "PostgreSQL", "Node.js", "Express"],
+    title: "50-Days Python Suite",
+    category: "Python & Automation",
+    description: "50 distinct production applications spanning automation bots, desktop GUIs, data analytics pipelines, and machine learning models.",
+    tags: ["Python", "Machine Learning", "Automation", "GUIs"],
+    match: "99%",
+    episode: "S01 E02",
+    github: "https://github.com/anujtiwari1427/50-DAYS-50-MINI-PYTHON-PROJECTS",
+    demo: ""
+  },
+  {
+    title: "Scan-2-Serve",
+    category: "Full-Stack Hospitality Architecture",
+    description: "Smart QR-driven contactless dining and table management ecosystem streamlining customer ordering and kitchen workflows.",
+    tags: ["JavaScript", "HTML5", "CSS3", "Vercel"],
     match: "98%",
-    episode: "S01 E02"
+    episode: "S01 E03",
+    github: "https://github.com/anujtiwari1427/scan-2-serve",
+    demo: "https://scan-2-serve.vercel.app/"
   },
   {
-    title: "Payment Gateway System",
-    category: "Fintech Architecture",
-    description: "Simulates complex transaction state management, webhook verification, and multi-method processing.",
-    tags: ["JavaScript", "PostgreSQL", "REST APIs", "Docker"],
+    title: "AI DataScience Copilot",
+    category: "AI Analytics & Intelligence",
+    description: "Intelligent analytical copilot designed to accelerate exploratory data analysis (EDA), predictive feature engineering, and statistical modeling.",
+    tags: ["Python", "LLMs", "Data Science", "Jupyter"],
     match: "97%",
-    episode: "S01 E03"
+    episode: "S01 E04",
+    github: "https://github.com/anujtiwari1427/AI-DataScience-Copilot",
+    demo: ""
   },
   {
-    title: "Productivity Suite Extension",
-    category: "Client-Side Engineering",
-    description: "Custom Chrome extension built with Chrome APIs and advanced JavaScript for task automation and management.",
-    tags: ["JavaScript", "Chrome APIs", "Tailwind CSS", "HTML5"],
-    match: "99%",
-    episode: "S01 E04"
-  },
-  {
-    title: "AI & ML Diagnostic Engine",
-    category: "Artificial Intelligence",
-    description: "Intelligent data processing pipeline leveraging machine learning models and NLP workflows.",
-    tags: ["Python", "Machine Learning", "NLP", "AWS"],
-    match: "96%",
-    episode: "S01 E05"
-  },
-  {
-    title: "Algorithmic Problem Solver",
-    category: "Competitive Programming",
-    description: "Optimized data structure solutions across LeetCode, CodeChef, and GeeksforGeeks platforms.",
-    tags: ["Data Structures", "Algorithms", "C++", "JavaScript"],
-    match: "99%",
-    episode: "S01 E06"
-  },
-  {
-    title: "Portfolio Cinematics v2.6",
-    category: "UI/UX & Animation",
-    description: "Award-winning dark studio interactive portfolio featuring GSAP physics and responsive layouts.",
-    tags: ["React", "GSAP", "Tailwind CSS", "Framer Motion"],
-    match: "100%",
-    episode: "S01 E07"
-  },
-  {
-    title: "Cloud CI/CD Pipeline",
-    category: "DevOps & Infrastructure",
-    description: "Automated deployment workflows using GitHub Actions and containerized Docker environments.",
-    tags: ["Docker", "GitHub Actions", "CI/CD", "Render"],
+    title: "Linear Algebra Solver",
+    category: "Computational Mathematics",
+    description: "High-performance algebraic computation engine with interactive step-by-step matrix decompositions, eigenvalue solvers, and vector spaces.",
+    tags: ["Python", "FastAPI", "Render", "Vercel"],
     match: "98%",
-    episode: "S01 E08"
+    episode: "S01 E05",
+    github: "https://github.com/anujtiwari1427/linear-algebra-solver",
+    demo: "https://linear-algebra-solver.vercel.app"
+  },
+  {
+    title: "Auction Hub",
+    category: "Real-Time Distributed Marketplace",
+    description: "Dynamic live bidding and auction platform with concurrent state synchronization, reactive timer mechanisms, and secure user flows.",
+    tags: ["TypeScript", "React", "Real-Time", "Vercel"],
+    match: "96%",
+    episode: "S01 E06",
+    github: "https://github.com/anujtiwari1427/auction-hub",
+    demo: "https://auction-hub-nu.vercel.app"
+  },
+  {
+    title: "Customer Churn Predictor",
+    category: "Machine Learning & Predictive Modeling",
+    description: "End-to-end predictive classification system analyzing customer retention dynamics, feature importance metrics, and churn probabilities.",
+    tags: ["Python", "Scikit-Learn", "Pandas", "EDA"],
+    match: "97%",
+    episode: "S01 E07",
+    github: "https://github.com/anujtiwari1427/customer-churn-predictor",
+    demo: ""
+  },
+  {
+    title: "YT Media Downloader",
+    category: "Automation & Media Pipelines",
+    description: "High-speed media extraction and format encoding utility built with FFmpeg hardware acceleration and automated multiplexing.",
+    tags: ["Python", "FFmpeg", "YT-DLP", "CLI Systems"],
+    match: "99%",
+    episode: "S01 E08",
+    github: "https://github.com/anujtiwari1427/yt_video_downloader",
+    demo: ""
   }
 ];
 
@@ -307,13 +323,41 @@ const Projects = () => {
                   </p>
                 </div>
 
-                {/* Bottom Tech Tags */}
-                <div className="flex flex-wrap gap-1.5 pt-3 border-t border-white/10">
-                  {project.tags.map((tag, tIdx) => (
-                    <span key={tIdx} className="text-[10px] font-mono text-white/70 bg-white/5 px-2 py-0.5 rounded group-hover:border-red-600/30 transition-colors">
-                      {tag}
-                    </span>
-                  ))}
+                {/* Bottom Tech Tags & Action Links */}
+                <div className="pt-3 border-t border-white/10 flex flex-col gap-2">
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.tags.map((tag, tIdx) => (
+                      <span key={tIdx} className="text-[10px] font-mono text-white/70 bg-white/5 px-2 py-0.5 rounded group-hover:border-red-600/30 transition-colors">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="flex items-center justify-between pt-1 text-[11px] font-mono text-white/60">
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-red-500 flex items-center gap-1.5 transition-colors z-20 py-0.5"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                      </svg>
+                      Repository
+                    </a>
+                    {project.demo && (
+                      <a
+                        href={project.demo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-red-400 hover:text-red-300 font-bold flex items-center gap-1 transition-colors z-20 py-0.5"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        Live Demo &#8599;
+                      </a>
+                    )}
+                  </div>
                 </div>
 
                 {/* Red Glowing Corner Accent */}
@@ -362,12 +406,34 @@ const Projects = () => {
                 <h3 className="text-xl font-black text-white">{project.title}</h3>
                 <p className="text-xs text-white/70 font-light line-clamp-2">{project.description}</p>
               </div>
-              <div className="flex flex-wrap gap-1 pt-2 border-t border-white/10">
-                {project.tags.slice(0, 3).map((tag, tIdx) => (
-                  <span key={tIdx} className="text-[10px] font-mono text-white/60 bg-white/5 px-2 py-0.5 rounded">
-                    {tag}
-                  </span>
-                ))}
+              <div className="flex flex-col gap-2 pt-2 border-t border-white/10">
+                <div className="flex flex-wrap gap-1">
+                  {project.tags.slice(0, 3).map((tag, tIdx) => (
+                    <span key={tIdx} className="text-[10px] font-mono text-white/60 bg-white/5 px-2 py-0.5 rounded">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <div className="flex items-center justify-between text-[11px] font-mono text-white/60">
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-red-500 flex items-center gap-1"
+                  >
+                    GitHub &#8599;
+                  </a>
+                  {project.demo && (
+                    <a
+                      href={project.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-red-400 font-bold"
+                    >
+                      Demo &#8599;
+                    </a>
+                  )}
+                </div>
               </div>
             </div>
           </div>

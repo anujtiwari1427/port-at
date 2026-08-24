@@ -9,7 +9,7 @@ const Footer = () => {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 pb-12 border-b border-white/10">
           <div className="space-y-2">
             <div className="text-2xl font-black text-red-600 tracking-tighter flex items-center gap-2 drop-shadow-[0_2px_15px_rgba(220,38,38,0.9)]">
-              SUSHMITA<span className="w-1.5 h-1.5 rounded-full bg-white inline-block"></span>
+              ANUJ TIWARI<span className="w-1.5 h-1.5 rounded-full bg-white inline-block"></span>
             </div>
             <p className="text-xs font-mono text-white/50 tracking-widest uppercase">
               // NETFLIX DEVELOPER SERIES &bull; SEASON 2026
@@ -31,7 +31,7 @@ const Footer = () => {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 text-xs font-mono text-white/60">
           <div className="flex items-center gap-6">
             <a 
-              href="https://github.com" 
+              href="https://github.com/anujtiwari1427" 
               target="_blank" 
               rel="noopener noreferrer"
               className="hover:text-red-500 transition-colors uppercase tracking-wider"
@@ -63,7 +63,7 @@ const Footer = () => {
 
         {/* Bottom Copyright & Cinematic Tagline */}
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 pt-6 border-t border-white/5 text-[11px] font-mono text-white/40 uppercase tracking-widest">
-          <p>&copy; {new Date().getFullYear()} Dasari Venkata Ratna Sri Sushmita. All Rights Reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Anuj Tiwari. All Rights Reserved.</p>
           <p className="text-red-500/80">STREAMING WORLDWIDE &bull; BUILT WITH REACT & GSAP</p>
         </div>
 
