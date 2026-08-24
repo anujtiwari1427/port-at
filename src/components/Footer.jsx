@@ -57,7 +57,7 @@ const Footer = () => {
           </div>
 
           <div className="text-white/40 tracking-widest uppercase">
-            LOCATION: ANDHRA PRADESH, IN
+            LOCATION: MUMBAI, IN
           </div>
         </div>
 
