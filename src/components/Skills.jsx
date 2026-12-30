@@ -257,17 +257,3 @@ const Skills = () => {
 };
 
 export default Skills;
-export function MobileSkills() {
-  return (
-    <section id="skills" className="phone-list">
-      <h2>Skills</h2>
-      {skillCategories.map(category => (
-        <details key={category.title}>
-          <summary>{category.title}</summary>
-          <p>{category.desc}</p>
-          <ul>{category.skills.map(skill => <li key={skill}>{skill}</li>)}</ul>
-        </details>
-      ))}
-    </section>
-  );
-}

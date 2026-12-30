@@ -105,7 +105,7 @@ const Contact = () => {
                 <div className="relative">
                   <input 
                     type="text" 
-                    id="firstName" name="firstName" autoComplete="given-name" aria-label="First name" maxLength={80} disabled={sending}
+                    id="firstName" aria-label="First name" maxLength={80} disabled={sending}
                     value={formData.firstName}
                     onChange={handleChange}
                     placeholder="First Name" 
@@ -116,7 +116,7 @@ const Contact = () => {
                 <div className="relative">
                   <input 
                     type="text" 
-                    id="lastName" name="lastName" autoComplete="family-name" aria-label="Last name" maxLength={80} disabled={sending}
+                    id="lastName" aria-label="Last name" maxLength={80} disabled={sending}
                     value={formData.lastName}
                     onChange={handleChange}
                     placeholder="Last Name" 
@@ -127,7 +127,7 @@ const Contact = () => {
                 <div className="relative">
                   <input 
                     type="email" 
-                    id="email" name="email" autoComplete="email" aria-label="Email address" maxLength={254} disabled={sending}
+                    id="email" aria-label="Email address" maxLength={254} disabled={sending}
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="Email Address" 

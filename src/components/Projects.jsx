@@ -445,24 +445,3 @@ const Projects = () => {
 };
 
 export default Projects;
-export function MobileProjects() {
-  return (
-    <section id="projects" className="phone-list">
-      <h2>Projects</h2>
-      <div className="phone-grid">
-        {projectsData.map(project => (
-          <article key={project.github}>
-            <span className="phone-label">{project.category}</span>
-            <h3>{project.title}</h3>
-            <p>{project.description}</p>
-            <ul>{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
-            <div className="phone-actions">
-              {project.demo && <a href={project.demo} aria-label={'Live demo of '+project.title} target="_blank" rel="noopener noreferrer">Live demo ↗</a>}
-              <a href={project.github} aria-label={project.title+' on GitHub'} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
