@@ -4,11 +4,12 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const About = () => {
+const About = ({ compact }) => {
   const sectionRef = useRef(null);
   const cardRefs = useRef([]);
 
   useEffect(() => {
+    if (compact) return;
     const section = sectionRef.current;
     if (!section) return;
 
@@ -48,7 +49,7 @@ const About = () => {
       return () => card.removeEventListener('mousemove', listener);
     });
 
-  }, []);
+  }, [compact]);
 
   const addToRefs = (el) => {
     if (el && !cardRefs.current.includes(el)) {

@@ -35,11 +35,12 @@ const expertiseData = [
   }
 ];
 
-const Expertise = () => {
+const Expertise = ({ compact }) => {
   const containerRef = useRef(null);
   const cardRefs = useRef([]);
 
   useEffect(() => {
+    if (compact) return;
     const cards = cardRefs.current;
     if (!cards.length) return;
 
@@ -79,7 +80,7 @@ const Expertise = () => {
     return () => {
       ScrollTrigger.getAll().forEach((t) => t.kill());
     };
-  }, []);
+  }, [compact]);
 
   const addToRefs = (el) => {
     if (el && !cardRefs.current.includes(el)) {
