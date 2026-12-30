@@ -8,7 +8,7 @@
 
 ## 🚀 Live Preview
 - **Developer**: Anuj Tiwari ([@anujtiwari1427](https://github.com/anujtiwari1427))
-- **Live Demo**: [https://portfolio-anuj-tiwari.vercel.app/](https://portfolio-anuj-tiwari.vercel.app/)
+- **Live Demo**: [https://port-at.vercel.app/](https://port-at.vercel.app/)
 
 ---
 
@@ -41,3 +41,9 @@ npm install
 # Run dev server
 npm run dev
 ```
+
+## Contact form
+
+The production form submits to `https://powerfull-port.vercel.app/api/contact`. Messages are saved as JSON in the private Vercel Blob store **portfolio-contact-inbox** under **messages/YYYY-MM-DD** (UTC). Open the store in Vercel Storage to read submissions. No email notifications are sent. Visitors can also use the direct email link.
+
+The API requires a private Blob store connected to the backend project via `BLOB_READ_WRITE_TOKEN`. Keep that token server-side. Update the allowed origins in `api/contact.js` when adding a domain.

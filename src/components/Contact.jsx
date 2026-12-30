@@ -39,7 +39,7 @@ const Contact = () => {
     const website = event.currentTarget.elements.website.value;
     setStatus('sending');
     try {
-      const response = await fetch('https://portfolio-anuj-tiwari.vercel.app/api/contact', {
+      const response = await fetch('https://powerfull-port.vercel.app/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...formData, website }),
