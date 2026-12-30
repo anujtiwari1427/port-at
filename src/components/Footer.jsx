@@ -1,4 +1,3 @@
-import React from 'react';
 
 const Footer = () => {
   return (
@@ -39,7 +38,7 @@ const Footer = () => {
               GitHub //
             </a>
             <a 
-              href="https://linkedin.com" 
+              href="https://www.linkedin.com/in/anuj-tiwari-99130a243/"
               target="_blank" 
               rel="noopener noreferrer"
               className="hover:text-red-500 transition-colors uppercase tracking-wider"
@@ -47,12 +46,12 @@ const Footer = () => {
               LinkedIn //
             </a>
             <a 
-              href="https://leetcode.com" 
+              href="mailto:anujat9987@gmail.com"
               target="_blank" 
               rel="noopener noreferrer"
               className="hover:text-red-500 transition-colors uppercase tracking-wider"
             >
-              LeetCode //
+              Email //
             </a>
           </div>
 

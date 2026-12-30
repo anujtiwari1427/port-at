@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 
 const Contact = () => {
@@ -23,6 +23,7 @@ const Contact = () => {
 
   // Handle input changes dynamically
   const handleChange = (e) => {
+    setStatus("idle");
     const { id, value, type, checked } = e.target;
     setFormData((prev) => ({
       ...prev,
@@ -30,19 +31,28 @@ const Contact = () => {
     }));
   };
 
-  // Handle form submission logic
-  const handleSubmit = (e) => {
-    e.preventDefault();
-
-    if (!formData.permission) {
-      alert("Please accept the contact permission checkbox.");
-      return;
+  const [status, setStatus] = useState('idle');
+  const sending = status === 'sending';
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (sending) return;
+    const website = event.currentTarget.elements.website.value;
+    setStatus('sending');
+    try {
+      const response = await fetch('https://portfolio-anuj-tiwari.vercel.app/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...formData, website }),
+        signal: AbortSignal.timeout(20000),
+      });
+      if (response.status === 429) return setStatus('wait');
+      if (response.status === 400) return setStatus('invalid');
+      if (!response.ok || !(await response.json()).received) throw new Error();
+      setFormData({ firstName: '', lastName: '', email: '', message: '', permission: false });
+      setStatus('received');
+    } catch {
+      setStatus('error');
     }
-
-    console.log("Form Data Submitted Successfully:", formData);
-    alert(`Thanks ${formData.firstName}! Message captured successfully.`);
-    
-    setFormData({ firstName: '', lastName: '', email: '', message: '', permission: false });
   };
 
   return (
@@ -89,12 +99,13 @@ const Contact = () => {
           <form onSubmit={handleSubmit} className="flex flex-col gap-12 md:gap-16 w-full">
             <div className="flex flex-col md:flex-row gap-12 md:gap-20 w-full">
               
+              <input hidden name="website" autoComplete="off" tabIndex={-1} />
               {/* Left Column */}
               <div className="flex-1 flex flex-col gap-10">
                 <div className="relative">
                   <input 
                     type="text" 
-                    id="firstName" 
+                    id="firstName" aria-label="First name" maxLength={80} disabled={sending}
                     value={formData.firstName}
                     onChange={handleChange}
                     placeholder="First Name" 
@@ -105,7 +116,7 @@ const Contact = () => {
                 <div className="relative">
                   <input 
                     type="text" 
-                    id="lastName" 
+                    id="lastName" aria-label="Last name" maxLength={80} disabled={sending}
                     value={formData.lastName}
                     onChange={handleChange}
                     placeholder="Last Name" 
@@ -116,7 +127,7 @@ const Contact = () => {
                 <div className="relative">
                   <input 
                     type="email" 
-                    id="email" 
+                    id="email" aria-label="Email address" maxLength={254} disabled={sending}
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="Email Address" 
@@ -130,7 +141,7 @@ const Contact = () => {
               <div className="flex-1 flex flex-col">
                 <div className="relative h-full flex flex-col">
                   <textarea 
-                    id="message" 
+                    id="message" aria-label="Message" maxLength={3000} disabled={sending}
                     value={formData.message}
                     onChange={handleChange}
                     placeholder="Type your message here..." 
@@ -147,7 +158,7 @@ const Contact = () => {
               <div className="flex-1 flex items-start gap-4 text-sm font-light text-white/70">
                 <input 
                   type="checkbox" 
-                  id="permission" 
+                  id="permission" required disabled={sending}
                   checked={formData.permission}
                   onChange={handleChange}
                   className="mt-1 w-4 h-4 rounded-sm border-white/30 bg-transparent text-red-600 focus:ring-0 focus:ring-offset-0 cursor-pointer" 
@@ -161,18 +172,24 @@ const Contact = () => {
               {/* Right text & button */}
               <div className="flex-1 flex flex-col gap-8 text-xs text-white/50 font-light">
                 <p className="leading-relaxed max-w-[400px]">
-                  This site is protected by security protocols and industry-standard privacy guidelines.
+                  Your message goes to my private portfolio inbox. You can also email me at{' '}
+                  <a className="text-white underline break-all" href="mailto:anujat9987@gmail.com">anujat9987@gmail.com</a>.
                 </p>
                 <div className="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-6">
                   <p className="max-w-[250px] leading-relaxed">
-                    Ready to start a project or collaboration? Send a direct signal.
+                    <span role="status" className="text-white">
+                      {status === 'received' && 'Message received. Thank you for getting in touch!'}
+                      {status === 'wait' && 'Please wait 15 seconds before sending again.'}
+                      {status === 'invalid' && 'Check your name, email and message.'}
+                      {status === 'error' && 'Delivery unconfirmed. Please retry or email me directly.'}
+                    </span>
                   </p>
                   
                   <button 
-                    type="submit" 
+                    type="submit" disabled={sending}
                     className="px-8 py-3.5 rounded bg-red-600 text-white font-bold uppercase tracking-widest text-xs flex items-center justify-center gap-3 hover:bg-red-700 transition-all duration-300 group whitespace-nowrap shadow-[0_0_20px_rgba(229,9,20,0.6)] hover:scale-105"
                   >
-                    Send Message
+                    {sending ? 'Sending…' : 'Send Message'}
                     <svg className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                     </svg>
